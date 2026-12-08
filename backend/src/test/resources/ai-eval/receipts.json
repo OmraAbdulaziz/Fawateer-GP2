@@ -1,0 +1,180 @@
+[
+  {
+    "merchant": "Noor Electronics",
+    "items": [
+      { "nameAr": "آيفون 15 سعة 128 جيجا", "nameEn": "iPhone 15 128GB", "quantity": 1, "price": 3299.00, "warranty": "ضمان سنتين / 2-year warranty", "expectedWarranty": "2 YEAR" },
+      { "nameAr": "شاحن سامسونج سريع 25 واط", "nameEn": "Samsung 25W Fast Charger", "quantity": 1, "price": 79.00 }
+    ],
+    "returnPolicy": "الاسترجاع خلال 7 أيام مع الفاتورة الأصلية / Returns within 7 days with the original receipt",
+    "expectedReturn": "7 DAY",
+    "expectedCategory": "ELECTRONICS"
+  },
+  {
+    "merchant": "أسواق الواحة",
+    "items": [
+      { "nameAr": "حليب كامل الدسم 2 لتر", "quantity": 2, "price": 10.50 },
+      { "nameAr": "خبز أبيض", "quantity": 1, "price": 5.50 },
+      { "nameAr": "أرز بسمتي 5 كجم", "quantity": 1, "price": 45.00 },
+      { "nameAr": "دجاج طازج 1 كجم", "quantity": 2, "price": 21.00 }
+    ],
+    "expectedCategory": "GROCERIES"
+  },
+  {
+    "merchant": "Al Shifa Pharmacy",
+    "items": [
+      { "nameEn": "Panadol Advance 24 Tablets", "quantity": 2, "price": 9.50 },
+      { "nameEn": "Vitamin D3 5000 IU", "quantity": 1, "price": 45.00 }
+    ],
+    "expectedCategory": "HEALTHCARE"
+  },
+  {
+    "merchant": "مقهى الزاوية",
+    "items": [
+      { "nameAr": "قهوة لاتيه", "quantity": 2, "price": 18.00 },
+      { "nameAr": "كرواسون زعتر", "quantity": 1, "price": 12.00 }
+    ],
+    "expectedCategory": "FOOD"
+  },
+  {
+    "merchant": "Rawnaq Fashion",
+    "items": [
+      { "nameAr": "ثوب رجالي أبيض", "nameEn": "Men's White Thobe", "quantity": 2, "price": 189.00 },
+      { "nameAr": "شماغ أحمر", "nameEn": "Red Shemagh", "quantity": 1, "price": 149.00 }
+    ],
+    "returnPolicy": "الاستبدال أو الاسترجاع خلال 14 يومًا / Exchange or return within 14 days",
+    "expectedReturn": "14 DAY",
+    "expectedCategory": "CLOTHING"
+  },
+  {
+    "merchant": "Bayt Furniture",
+    "items": [
+      { "nameEn": "Grey 3-Seater Sofa", "quantity": 1, "price": 2450.00, "warranty": "1-year warranty", "expectedWarranty": "1 YEAR" },
+      { "nameEn": "Wooden Coffee Table", "quantity": 1, "price": 399.00 }
+    ],
+    "returnPolicy": "Returns within 15 days",
+    "expectedReturn": "15 DAY",
+    "expectedCategory": "HOME"
+  },
+  {
+    "merchant": "Fuel Point Station",
+    "items": [
+      { "nameAr": "بنزين 91 (لتر)", "nameEn": "Petrol 91 (liter)", "quantity": 40, "price": 1.90 }
+    ],
+    "expectedCategory": "TRANSPORT"
+  },
+  {
+    "merchant": "Layali Cinema",
+    "items": [
+      { "nameEn": "Cinema Ticket", "quantity": 2, "price": 45.00 },
+      { "nameEn": "Large Popcorn", "quantity": 1, "price": 25.00 }
+    ],
+    "expectedCategory": "ENTERTAINMENT"
+  },
+  {
+    "merchant": "عطور الأصالة",
+    "items": [
+      { "nameAr": "عطر دهن عود 100 مل", "quantity": 1, "price": 350.00 },
+      { "nameAr": "بخور معطر", "quantity": 2, "price": 45.00 }
+    ],
+    "expectedCategory": "PERSONAL_CARE"
+  },
+  {
+    "merchant": "الأجهزة المنزلية الذكية",
+    "items": [
+      { "nameAr": "غسالة سامسونج 9 كجم", "quantity": 1, "price": 1899.00, "warranty": "ضمان 5 سنوات", "expectedWarranty": "5 YEAR" }
+    ],
+    "expectedCategory": "ELECTRONICS"
+  },
+  {
+    "merchant": "برجر الحارة",
+    "items": [
+      { "nameAr": "وجبة برجر دجاج", "quantity": 2, "price": 28.00 },
+      { "nameAr": "بطاطس كبير", "quantity": 1, "price": 9.00 },
+      { "nameAr": "مشروب غازي", "quantity": 2, "price": 5.00 }
+    ],
+    "expectedCategory": "FOOD"
+  },
+  {
+    "merchant": "Happy Kids Toys",
+    "items": [
+      { "nameEn": "LEGO City Fire Station", "quantity": 1, "price": 259.00 },
+      { "nameEn": "Remote Control Car", "quantity": 1, "price": 129.00 }
+    ],
+    "returnPolicy": "Exchange within 7 days for unopened items only",
+    "expectedReturn": "7 DAY",
+    "expectedCategory": "ENTERTAINMENT"
+  },
+  {
+    "merchant": "مركز السرعة لخدمة السيارات",
+    "items": [
+      { "nameAr": "تغيير زيت المحرك", "quantity": 1, "price": 120.00 },
+      { "nameAr": "فلتر زيت", "quantity": 1, "price": 35.00 },
+      { "nameAr": "بطارية سيارة 70 أمبير", "quantity": 1, "price": 420.00, "warranty": "ضمان 18 شهر", "expectedWarranty": "18 MONTH" }
+    ],
+    "expectedCategory": "TRANSPORT"
+  },
+  {
+    "merchant": "Al Bina Tools",
+    "items": [
+      { "nameEn": "Bosch Cordless Drill 18V", "quantity": 1, "price": 549.00, "warranty": "6-month warranty", "expectedWarranty": "6 MONTH" },
+      { "nameEn": "Screw Set 200 pcs", "quantity": 1, "price": 39.00 }
+    ],
+    "expectedCategory": "HOME"
+  },
+  {
+    "merchant": "Fresh Basket Supermarket",
+    "items": [
+      { "nameEn": "Dish Soap 1L", "quantity": 1, "price": 12.00 },
+      { "nameEn": "Laundry Detergent 3kg", "quantity": 1, "price": 39.00 },
+      { "nameEn": "Tomatoes 1kg", "quantity": 2, "price": 6.50 },
+      { "nameEn": "Chicken Breast 1kg", "quantity": 1, "price": 32.00 }
+    ],
+    "expectedCategory": "GROCERIES"
+  },
+  {
+    "merchant": "Sound Hub",
+    "items": [
+      { "nameAr": "سماعات سوني لاسلكية", "nameEn": "Sony Wireless Headphones", "quantity": 1, "price": 1199.00, "warranty": "ضمان سنة / 1-year warranty", "expectedWarranty": "1 YEAR" },
+      { "nameAr": "كيبل USB-C", "nameEn": "USB-C Cable", "quantity": 1, "price": 29.00 }
+    ],
+    "returnPolicy": "لا يوجد استرجاع على السماعات بعد فتحها / No returns on opened headphones",
+    "expectedReturn": null,
+    "expectedCategory": "ELECTRONICS"
+  },
+  {
+    "merchant": "صيدلية الدواء",
+    "items": [
+      { "nameAr": "كريم نيفيا 200 مل", "quantity": 1, "price": 19.00 },
+      { "nameAr": "شامبو للشعر الجاف", "quantity": 2, "price": 24.00 },
+      { "nameAr": "مزيل عرق", "quantity": 1, "price": 18.00 }
+    ],
+    "expectedCategory": "PERSONAL_CARE"
+  },
+  {
+    "merchant": "أسواق الريم",
+    "items": [
+      { "nameAr": "طقم أواني طبخ 10 قطع", "quantity": 1, "price": 399.00 },
+      { "nameAr": "طقم صحون 12 قطعة", "quantity": 1, "price": 89.00 },
+      { "nameAr": "حليب 1 لتر", "quantity": 1, "price": 6.00 }
+    ],
+    "expectedCategory": "HOME"
+  },
+  {
+    "merchant": "Medical Care Store",
+    "items": [
+      { "nameAr": "جهاز قياس ضغط الدم أومرون", "nameEn": "Omron Blood Pressure Monitor", "quantity": 1, "price": 189.00, "warranty": "ضمان سنتين", "expectedWarranty": "2 YEAR" },
+      { "nameAr": "ميزان حرارة رقمي", "nameEn": "Digital Thermometer", "quantity": 1, "price": 35.00, "warranty": "Warranty: 6 months", "expectedWarranty": "6 MONTH" }
+    ],
+    "expectedCategory": "HEALTHCARE"
+  },
+  {
+    "merchant": "دار العباءات",
+    "items": [
+      { "nameAr": "عباية سوداء مطرزة", "quantity": 1, "price": 450.00 },
+      { "nameAr": "طرحة شيفون", "quantity": 2, "price": 60.00 }
+    ],
+    "returnPolicy": "الاستبدال خلال 3 أيام، ولا يوجد استرجاع نقدي",
+    "expectedReturn": "3 DAY",
+    "expectedCategory": "CLOTHING"
+  }
+]

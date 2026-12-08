@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock POS — Fawateer Demo</title>
+    <link rel="stylesheet" th:href="@{/pos.css}">
+</head>
+<body>
+
+<header class="top-bar">
+    <div>
+        <h1>Mock POS</h1>
+        <p>A simulated cash register for the Fawateer demo. No real payment is made.</p>
+    </div>
+    <div class="shop-badge">
+        <span th:text="${selectedShop.name}">Noor Electronics</span>
+        <small th:text="${selectedShop.branch}">Riyadh - Al Olaya</small>
+    </div>
+</header>
+
+<main class="layout">
+    <div class="left">
+        <div th:if="${message}" class="alert success" th:text="${message}">Invoice created.</div>
+        <div th:if="${error}" class="alert error" th:text="${error}">Error.</div>
+
+        <!-- Choosing a shop reloads the page with its products. -->
+        <section class="card">
+            <h2><span class="step">1</span> Shop</h2>
+            <form method="get" th:action="@{/}">
+                <select name="shopId" onchange="this.form.submit()">
+                    <option th:each="shop : ${shops}"
+                            th:value="${shop.id}"
+                            th:text="${shop.name + ' — ' + shop.branch}"
+                            th:selected="${shop.id == selectedShop.id}">Shop</option>
+                </select>
+                <noscript><button type="submit">Show products</button></noscript>
+            </form>
+            <dl class="shop-info">
+                <dt>VAT number</dt>
+                <dd th:text="${selectedShop.vatNumber}">310245678900003</dd>
+                <dt>Return policy</dt>
+                <dd th:text="${selectedShop.returnPolicy != null ? selectedShop.returnPolicy : 'No returns'}">Returns</dd>
+            </dl>
+        </section>
+
+        <form method="post" th:action="@{/invoices}" class="card">
+            <input type="hidden" name="shopId" th:value="${selectedShop.id}">
+
+            <h2><span class="step">2</span> Customer card</h2>
+            <p class="hint">In a real shop the payment terminal reads the card and gives its Card Token (PAR). Here you choose the customer.</p>
+            <select name="customerId">
+                <option th:each="customer : ${customers}"
+                        th:value="${customer.id}"
+                        th:text="${customer.displayName + ' — card ' + customer.maskedCard}"
+                        th:selected="${customer.id == selectedCustomerId}">Customer</option>
+            </select>
+
+            <h2><span class="step">3</span> Products</h2>
+            <table class="products">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th class="number">Price before VAT</th>
+                    <th class="number">Qty</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product : ${products}">
+                    <td>
+                        <div class="name-en" th:text="${product.nameEn}">Product</div>
+                        <div class="name-ar" dir="rtl" lang="ar" th:text="${product.nameAr}">منتج</div>
+                        <!-- Each language part in its own <bdi>, so "2-year warranty" is not shown as "year warranty-2". -->
+                        <span class="tag warranty" th:if="${product.warrantyText != null}"><th:block
+                              th:each="part, loop : ${#strings.arraySplit(product.warrantyText, '/')}"><bdi
+                              th:text="${#strings.trim(part)}">Warranty</bdi><th:block th:unless="${loop.last}"> / </th:block></th:block></span>
+                        <span class="tag sensitive" th:if="${product.sensitive}">🔒 Sensitive item</span>
+                    </td>
+                    <td class="number" th:text="${#numbers.formatDecimal(product.unitPrice, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                    <td class="number">
+                        <input type="number" min="0" max="99" step="1" placeholder="0" class="qty"
+                               th:name="|quantities[${product.id}]|">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="hint">Prices are in SAR. 15% VAT is added to the invoice.</p>
+            <button type="submit" class="primary">Create Invoice</button>
+        </form>
+    </div>
+
+    <!-- A separate small page in a frame, so only the table reloads every 2 seconds. -->
+    <section class="card right">
+        <h2>Recent invoices</h2>
+        <p class="hint"><b>NEW</b>: waiting for the Hub. <b>SENT</b>: the Hub has picked it up.</p>
+        <iframe th:src="@{/invoices/recent}" title="Recent invoices" class="recent-frame"></iframe>
+    </section>
+</main>
+
+</body>
+</html>

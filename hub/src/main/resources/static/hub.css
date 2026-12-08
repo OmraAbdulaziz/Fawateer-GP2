@@ -1,0 +1,275 @@
+/* Hub status pages: navy blue, so the Hub looks different from the POS page (teal) in the demo. */
+
+:root {
+    --primary: #1e3a8a;
+    --primary-dark: #172554;
+    --background: #f3f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #1f2937;
+    --muted: #64748b;
+    --forwarded: #15803d;
+    --rejected: #b91c1c;
+    --personal: #fef3c7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; /* these fonts also have Arabic letters */
+    font-size: 15px;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* ---------- Top bar ---------- */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.top-bar p {
+    margin: 4px 0 0;
+    opacity: 0.85;
+}
+
+.top-bar nav {
+    display: flex;
+    gap: 8px;
+}
+
+.top-bar nav a {
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.top-bar nav a.active,
+.top-bar nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Page ---------- */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page.narrow {
+    max-width: 600px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0 12px;
+    font-size: 18px;
+}
+
+.card h2 small {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.hint {
+    margin: 4px 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 0;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 8px;
+    border-bottom: 2px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+td small {
+    display: block;
+    color: var(--muted);
+}
+
+.number {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+}
+
+.arabic {
+    color: var(--muted);
+    text-align: left; /* keep both names in the same column */
+}
+
+/* ---------- Status badges ---------- */
+
+.status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.forwarded {
+    background: #dcfce7;
+    color: var(--forwarded);
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: var(--rejected);
+}
+
+.text-forwarded {
+    color: var(--forwarded);
+}
+
+.text-rejected {
+    color: var(--rejected);
+}
+
+.reason {
+    color: var(--rejected);
+}
+
+.tag.sensitive {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-size: 12px;
+}
+
+/* ---------- Invoice detail ---------- */
+
+.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    margin: 0 0 16px;
+}
+
+.facts dt {
+    color: var(--muted);
+}
+
+.facts dd {
+    margin: 0;
+}
+
+.personal,
+.personal-key {
+    background: var(--personal);
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.checks {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    color: var(--forwarded);
+}
+
+.json {
+    margin: 0;
+    padding: 14px;
+    max-height: 640px;
+    overflow: auto;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* ---------- Keys ---------- */
+
+details summary {
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.key {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--background);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    user-select: all; /* one click selects the whole key, ready to copy */
+}

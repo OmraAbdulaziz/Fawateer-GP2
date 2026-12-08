@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hub — Customer Keys</title>
+    <link rel="stylesheet" th:href="@{/hub.css}">
+</head>
+<body>
+
+<header class="top-bar">
+    <div>
+        <h1>Hub</h1>
+        <p>Cards linked to Fawateer (UC1, assumed: the bank linked them and gave the Hub their PAR).</p>
+    </div>
+    <nav>
+        <a th:href="@{/}">Delivery log</a>
+        <a class="active" th:href="@{/keys}">Customer keys</a>
+    </nav>
+</header>
+
+<main class="page">
+    <section class="card">
+        <h2>Registered cards</h2>
+        <p class="hint">
+            Each customer's phone makes its own AES-256 key and gives it to the Hub once (card linking).
+            The Hub encrypts sensitive item names with it and never gives it out, so only the first characters
+            are shown here. Fawateer's server never has it.
+            A card that is not in this list (for example Fahad's) is REJECTED.
+        </p>
+        <table>
+            <thead>
+            <tr>
+                <th>Card Token (PAR)</th>
+                <th>Fawateer user id</th>
+                <th>Consent</th>
+                <th>Active</th>
+                <th>Key (first characters only)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="card : ${cards}">
+                <td class="mono" th:text="${card.par}">PAR</td>
+                <td class="mono" th:text="${card.fawateerUserId}">user</td>
+                <td th:text="${card.consentGivenAt != null ? 'Given' : 'No'}">Given</td>
+                <td th:text="${card.active ? 'Yes' : 'No'}">Yes</td>
+                <!-- Only a short prefix: the full key never leaves the Hub. -->
+                <td class="mono" th:text="${#strings.substring(card.customerEncryptionKey, 0, 6)} + '…'">AbC123…</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

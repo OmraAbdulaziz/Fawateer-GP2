@@ -1,0 +1,27 @@
+# Mock POS page settings. Secrets come from the shared .env file in the project root.
+
+spring:
+  application:
+    name: fawateer-pos
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pos_db
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Tables come from database/init/10-pos-schema.sql; the app stops if the entities do not match them.
+      ddl-auto: validate
+  web:
+    # English page with English digits, whatever the browser language.
+    locale: en
+    locale-resolver: fixed
+
+server:
+  port: 8081
+  servlet:
+    session:
+      # Keeps the "invoice created" message (with the customer's name) out of the address bar.
+      tracking-modes: cookie

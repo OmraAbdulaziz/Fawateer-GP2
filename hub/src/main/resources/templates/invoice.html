@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${'Hub — ' + delivery.invoiceNumber}">Hub — Invoice</title>
+    <link rel="stylesheet" th:href="@{/hub.css}">
+</head>
+<body>
+
+<header class="top-bar">
+    <div>
+        <h1>Hub</h1>
+        <p>What the Hub received from the shop, and exactly what it sent to Fawateer.</p>
+    </div>
+    <nav>
+        <a th:href="@{/}">Delivery log</a>
+        <a th:href="@{/keys}">Customer keys</a>
+    </nav>
+</header>
+
+<main class="page">
+    <section class="card summary">
+        <h2>
+            <span th:text="${delivery.invoiceNumber}">NOOR-00001</span>
+            <span class="status" th:classappend="${delivery.status.name() == 'FORWARDED'} ? 'forwarded' : 'rejected'"
+                  th:text="${delivery.status}">FORWARDED</span>
+        </h2>
+        <p th:if="${delivery.fawateerReceiptId != null}"
+           th:text="${'Saved by Fawateer as receipt #' + delivery.fawateerReceiptId + '.'}">Saved.</p>
+        <p th:if="${delivery.reason != null}" class="reason" th:text="${delivery.reason}">Reason</p>
+    </section>
+
+    <div class="two-columns">
+        <section class="card">
+            <h2>Received from the shop <small>(pos_db)</small></h2>
+            <p th:if="${posInvoice == null}" class="hint">The POS invoice is not available.</p>
+            <th:block th:if="${posInvoice != null}">
+                <dl class="facts">
+                    <dt>Shop</dt>
+                    <dd th:text="${posInvoice.merchantName + ' — ' + posInvoice.branch}">Shop</dd>
+                    <dt>VAT number</dt>
+                    <dd th:text="${posInvoice.merchantVatNumber}">VAT</dd>
+                    <dt>Customer</dt>
+                    <dd class="personal" th:text="${posInvoice.customerName}">Name</dd>
+                    <dt>Phone</dt>
+                    <dd class="personal" th:text="${posInvoice.customerPhone}">Phone</dd>
+                    <dt>Card</dt>
+                    <dd class="personal" th:text="${posInvoice.maskedCard}">Card</dd>
+                    <dt>Card Token (PAR)</dt>
+                    <dd class="personal mono" th:text="${posInvoice.par}">PAR</dd>
+                    <dt>Total</dt>
+                    <dd th:text="${#numbers.formatDecimal(posInvoice.total, 1, 'COMMA', 2, 'POINT') + ' SAR'}">0.00</dd>
+                </dl>
+                <table>
+                    <thead>
+                    <tr><th>Item</th><th class="number">Qty</th><th class="number">Line total</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${posItems}">
+                        <td>
+                            <div th:text="${item.nameEn}">Item</div>
+                            <div class="arabic" dir="rtl" lang="ar" th:text="${item.nameAr}">منتج</div>
+                            <span class="tag sensitive" th:if="${item.sensitive}">🔒 Sensitive</span>
+                        </td>
+                        <td class="number" th:text="${item.quantity}">1</td>
+                        <td class="number" th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="hint"><span class="personal-key">Highlighted</span> = personal data. It stays in the Hub.</p>
+            </th:block>
+        </section>
+
+        <section class="card">
+            <h2>Sent to Fawateer <small>(signed JSON)</small></h2>
+            <p th:if="${sentJson == null}" class="hint">Nothing was sent: the invoice was rejected by the Hub.</p>
+            <th:block th:if="${sentJson != null}">
+                <ul class="checks">
+                    <li>The PAR is replaced by the Fawateer user id.</li>
+                    <li>No customer name, phone or card number.</li>
+                    <li>Sensitive item names are encrypted (AES-256-GCM): only the customer's phone can read them.</li>
+                </ul>
+                <pre class="json" th:text="${sentJson}">{ }</pre>
+            </th:block>
+        </section>
+    </div>
+</main>
+
+</body>
+</html>

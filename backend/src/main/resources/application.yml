@@ -1,0 +1,46 @@
+# Secrets are not written here: they come from the .env file in the project root.
+
+spring:
+  application:
+    name: fawateer-backend
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fawateer_db
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 10MB    # largest receipt photo
+      max-request-size: 10MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Tables come from database/init/*.sql; Hibernate only checks that the entities match them.
+      ddl-auto: validate
+  # Gemini through Spring AI; the model is set by GEMINI_MODEL in .env.
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: ${GEMINI_MODEL}
+            response-mime-type: application/json # every prompt asks for a JSON answer
+            thinking-level: LOW                  # faster replies
+
+server:
+  port: 8080
+
+fawateer:
+  jwt-secret: ${JWT_SECRET}
+  jwt-valid-hours: 24
+  # Per AI call, retries included. After that the receipt stays "Uncategorized".
+  ai-timeout-seconds: 30
+  hub-ingest-secret: ${HUB_INGEST_SECRET}
+  # Receipt photos; "./uploads" is backend/uploads (git-ignored).
+  uploads-dir: ${UPLOADS_DIR:./uploads}
+  # Empty = push notifications are off.
+  firebase-credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+  # Daily at 09:00 Riyadh time; the "demo" profile runs it every 30 seconds.
+  reminder-cron: "0 0 9 * * *"

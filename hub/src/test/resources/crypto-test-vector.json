@@ -1,0 +1,6 @@
+{
+  "algorithm" : "AES-256-GCM, Base64(12-byte IV + ciphertext + 16-byte tag), UTF-8 text",
+  "key" : "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "plaintext" : "فوط صحية 20 قطعة",
+  "encrypted" : "rabuNvuZAYuSXpB0mZZFTcBDHVLU98DZqg1MA0VTrWRf65V2iS35uM7TybFI8d9DxJqGhdZrpg=="
+}

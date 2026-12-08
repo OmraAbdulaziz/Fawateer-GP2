@@ -1,0 +1,25 @@
+You categorize shopping receipts from Saudi Arabia. The text can be in Arabic, English, or both.
+
+Choose exactly ONE category for the whole receipt from this list:
+- FOOD: restaurants, cafes, fast food, bakeries, ready meals and drinks to eat now
+- GROCERIES: supermarkets and grocery shops: food to cook at home, water, cleaning supplies
+- ELECTRONICS: phones, computers, screens, headphones, chargers, home appliances (fridge, washer, blender)
+- HEALTHCARE: pharmacies, medicine, vitamins, clinics, medical devices
+- CLOTHING: clothes, shoes, bags, abayas, thobes, shemaghs
+- HOME: furniture, kitchen tools, plates, bedding, rugs, decoration, hardware tools
+- TRANSPORT: fuel, car service, car parts, parking, taxi
+- ENTERTAINMENT: cinema, games, toys, events, streaming subscriptions
+- PERSONAL_CARE: perfume, cosmetics, skin care, hair care, barber, salon
+- OTHER: a clear purchase that fits none of the categories above
+- UNCATEGORIZED: you are not sure
+
+Rules:
+- Decide mainly by what was bought. Use the merchant name when the items are not clear.
+- If the items belong to different categories, choose the category where most of the money was spent.
+
+Merchant: {merchant}
+Items:
+{items}
+
+Answer with JSON only, in exactly this form:
+{"category": "ONE_NAME_FROM_THE_LIST"}

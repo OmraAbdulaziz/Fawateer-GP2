@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Reloads every 2 seconds, so new invoices appear without JavaScript. -->
+    <meta http-equiv="refresh" content="2">
+    <title>Hub — Delivery Log</title>
+    <link rel="stylesheet" th:href="@{/hub.css}">
+</head>
+<body>
+
+<header class="top-bar">
+    <div>
+        <h1>Hub</h1>
+        <p>The neutral party between the shops and Fawateer (in real life, for example ZATCA).
+            It reads new invoices from the Mock POS every 2 seconds.</p>
+    </div>
+    <nav>
+        <a class="active" th:href="@{/}">Delivery log</a>
+        <a th:href="@{/keys}">Customer keys</a>
+    </nav>
+</header>
+
+<main class="page">
+    <section class="card">
+        <h2>Delivery log</h2>
+        <p class="hint">
+            <b class="text-forwarded">FORWARDED</b>: sent to Fawateer without personal data, sensitive items encrypted.
+            <b class="text-rejected">REJECTED</b>: not sent (the reason says why). Click a row to see what was received and sent.
+        </p>
+
+        <p th:if="${deliveries.isEmpty()}" class="empty">No invoices yet. Create one on the Mock POS page (http://localhost:8081).</p>
+
+        <table th:unless="${deliveries.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Time</th>
+                <th>POS invoice</th>
+                <th>Card (PAR)</th>
+                <th class="number">Total</th>
+                <th>Status</th>
+                <th>Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="delivery : ${deliveries}" class="clickable">
+                <td th:text="${#temporals.format(delivery.handledAtInRiyadh, 'HH:mm:ss')}">12:00:00</td>
+                <td>
+                    <a th:href="@{/invoices/{id}(id=${delivery.id})}" th:text="${delivery.invoiceNumber}">NOOR-00001</a>
+                    <small th:text="${delivery.merchantName}">Noor Electronics</small>
+                </td>
+                <td class="mono" th:text="${'…' + #strings.substring(delivery.par, 25)}">…8IFV</td>
+                <td class="number" th:text="${#numbers.formatDecimal(delivery.total, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                <td>
+                    <span class="status" th:classappend="${delivery.status.name() == 'FORWARDED'} ? 'forwarded' : 'rejected'"
+                          th:text="${delivery.status}">FORWARDED</span>
+                </td>
+                <td>
+                    <span th:if="${delivery.fawateerReceiptId != null}"
+                          th:text="${'Fawateer receipt #' + delivery.fawateerReceiptId}">Fawateer receipt #1</span>
+                    <span th:if="${delivery.reason != null}" class="reason" th:text="${delivery.reason}">Reason</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

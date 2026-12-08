@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!-- Reloads every 2 seconds, so new statuses appear without JavaScript. -->
+    <meta http-equiv="refresh" content="2">
+    <title>Recent invoices</title>
+    <link rel="stylesheet" th:href="@{/pos.css}">
+</head>
+<body class="frame">
+
+<p th:if="${invoices.isEmpty()}" class="empty">No invoices yet.</p>
+
+<table th:unless="${invoices.isEmpty()}" class="recent">
+    <thead>
+    <tr>
+        <th>Time</th>
+        <th>Invoice</th>
+        <th>Customer</th>
+        <th class="number">Total</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="invoice : ${invoices}">
+        <td th:text="${#temporals.format(invoice.issueDatetimeInRiyadh, 'HH:mm:ss')}">12:00:00</td>
+        <td>
+            <div th:text="${invoice.invoiceNumber}">NOOR-00001</div>
+            <small th:text="${invoice.merchantName}">Noor Electronics</small>
+        </td>
+        <td th:text="${invoice.customerName}">Customer</td>
+        <td class="number" th:text="${#numbers.formatDecimal(invoice.total, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+        <td>
+            <span class="status" th:classappend="${invoice.status.name() == 'NEW'} ? 'new' : 'sent'"
+                  th:text="${invoice.status}">NEW</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

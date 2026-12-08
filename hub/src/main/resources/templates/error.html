@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hub — Error</title>
+    <link rel="stylesheet" th:href="@{/hub.css}">
+</head>
+<body>
+<!-- Spring Boot shows this page instead of its default error page. -->
+<main class="page narrow">
+    <section class="card">
+        <h2>Something went wrong</h2>
+        <p>The Hub page could not finish this request. Check that the database is running, then try again.</p>
+        <p class="hint" th:text="${status != null ? 'Error ' + status : ''}"></p>
+        <a th:href="@{/}">Back to the delivery log</a>
+    </section>
+</main>
+</body>
+</html>

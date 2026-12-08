@@ -1,0 +1,5 @@
+# Flutter's recommended lints; `flutter analyze` checks them.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:

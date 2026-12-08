@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mock POS — Error</title>
+    <link rel="stylesheet" th:href="@{/pos.css}">
+</head>
+<body>
+<!-- Spring Boot shows this page instead of its default error page. -->
+<main class="layout single">
+    <section class="card">
+        <h2>Something went wrong</h2>
+        <p>The Mock POS page could not finish this request. Check that the database is running, then try again.</p>
+        <p class="hint" th:text="${status != null ? 'Error ' + status : ''}"></p>
+        <a class="primary link-button" th:href="@{/}">Back to the cash register</a>
+    </section>
+</main>
+</body>
+</html>

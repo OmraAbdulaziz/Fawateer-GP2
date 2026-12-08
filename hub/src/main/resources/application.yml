@@ -1,0 +1,33 @@
+# Mock Hub settings. Secrets come from the shared .env file in the project root.
+
+spring:
+  application:
+    name: fawateer-hub
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    # hub_db: the Hub's own database
+    url: jdbc:postgresql://localhost:5432/hub_db
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Tables come from database/init/20-hub-schema.sql; Hibernate only checks them.
+      ddl-auto: validate
+  web:
+    # English page with English digits, whatever the browser language.
+    locale: en
+    locale-resolver: fixed
+
+server:
+  port: 8082
+
+hub:
+  # pos_db: the shops' database, read with plain SQL
+  pos-db-url: jdbc:postgresql://localhost:5432/pos_db
+  fawateer-ingest-url: http://localhost:8080/api/ingest/receipts
+  # HMAC secret for signing receipts; only Fawateer has the same value.
+  ingest-secret: ${HUB_INGEST_SECRET}
+  # About 2 seconds, so the whole flow from POS to phone stays near 5 seconds.
+  poll-interval-ms: 2000
