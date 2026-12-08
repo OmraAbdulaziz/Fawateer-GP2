@@ -18,7 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 /** AES-256-GCM with Arabic text, plus the shared test vector that the app's Dart test also decrypts. */
 class EncryptionServiceTest {
 
-    private static final String ARABIC_TEXT = "فوط صحية 20 قطعة";
+    private static final String ARABIC_TEXT = "ميتفورمين 500 ملغ 30 قرص";
     private static final Path TEST_VECTOR = Path.of("src", "test", "resources", "crypto-test-vector.json");
 
     private final EncryptionService encryptionService = new EncryptionService();

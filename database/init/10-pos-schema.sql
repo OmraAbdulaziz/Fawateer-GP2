@@ -19,7 +19,7 @@ CREATE TABLE products (
     name_ar          VARCHAR(200)  NOT NULL,
     name_en          VARCHAR(200)  NOT NULL,
     unit_price       NUMERIC(12,2) NOT NULL CHECK (unit_price >= 0),
-    sensitive        BOOLEAN       NOT NULL DEFAULT FALSE,  -- e.g. underwear or personal-care products
+    sensitive        BOOLEAN       NOT NULL DEFAULT FALSE,  -- e.g. medicines for chronic conditions
     general_category VARCHAR(20)                             -- for sensitive products: the shop's category (they skip the AI)
                      CHECK (general_category IN ('FOOD', 'GROCERIES', 'ELECTRONICS', 'HEALTHCARE', 'CLOTHING', 'HOME',
                                                  'TRANSPORT', 'ENTERTAINMENT', 'PERSONAL_CARE', 'OTHER')),

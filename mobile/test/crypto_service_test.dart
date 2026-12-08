@@ -12,7 +12,7 @@ void main() {
   test('Dart decrypts the Java test vector to the same Arabic text', () async {
     final clear = await CryptoService.decrypt(vector['encrypted'], vector['key']);
 
-    expect(clear, vector['plaintext']); // "فوط صحية 20 قطعة"
+    expect(clear, vector['plaintext']); // "ميتفورمين 500 ملغ 30 قرص"
   });
 
   test('A wrong key gives null instead of a crash', () async {

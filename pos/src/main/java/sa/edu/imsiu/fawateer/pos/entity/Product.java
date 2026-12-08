@@ -18,7 +18,7 @@ public class Product {
     private String nameAr;
     private String nameEn;
     private BigDecimal unitPrice;
-    private boolean sensitive;        // e.g. underwear or personal-care products: encrypted by the Hub later
+    private boolean sensitive;        // e.g. medicines for chronic conditions: encrypted by the Hub later
     private String generalCategory;   // the shop's category for a sensitive product, e.g. PERSONAL_CARE
     private String warrantyText;      // e.g. 'ضمان سنتين / 2-year warranty'
 

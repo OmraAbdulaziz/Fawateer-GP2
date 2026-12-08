@@ -43,9 +43,9 @@ INSERT INTO products (shop_id, name_ar, name_en, unit_price, sensitive, general_
     (3, 'معقم يدين 500 مل',                   'Hand Sanitizer 500ml',                  15.00, FALSE, NULL, NULL),
     (3, 'كريم نيفيا 200 مل',                  'Nivea Cream 200ml',                     19.00, FALSE, NULL, NULL),
     (3, 'معجون أسنان سنسوداين',               'Sensodyne Toothpaste',                  16.00, FALSE, NULL, NULL),
-    (3, 'فوط صحية 20 قطعة',                   'Sanitary Pads 20 pcs',                  18.00, TRUE,  'PERSONAL_CARE', NULL),
-    (3, 'اختبار حمل منزلي',                   'Home Pregnancy Test',                   25.00, TRUE,  'HEALTHCARE',    NULL),
-    -- 4 = Rawnaq Fashion (1 sensitive product)
+    (3, 'ميتفورمين 500 ملغ 30 قرص',            'Metformin 500mg 30 Tablets',            14.00, TRUE,  'HEALTHCARE',    NULL),
+    (3, 'أملوديبين 5 ملغ 30 قرص',              'Amlodipine 5mg 30 Tablets',             22.00, TRUE,  'HEALTHCARE',    NULL),
+    -- 4 = Rawnaq Fashion
     (4, 'ثوب رجالي أبيض',                     'Men''s White Thobe',                   189.00, FALSE, NULL, NULL),
     (4, 'شماغ أحمر',                          'Red Shemagh',                          149.00, FALSE, NULL, NULL),
     (4, 'عباية سوداء',                        'Black Abaya',                          320.00, FALSE, NULL, NULL),
@@ -53,7 +53,7 @@ INSERT INTO products (shop_id, name_ar, name_en, unit_price, sensitive, general_
     (4, 'قميص قطني',                          'Cotton Shirt',                          99.00, FALSE, NULL, NULL),
     (4, 'جوارب قطنية 5 أزواج',                'Cotton Socks 5 pairs',                  39.00, FALSE, NULL, NULL),
     (4, 'حقيبة يد جلدية',                     'Leather Handbag',                      249.00, FALSE, NULL, NULL),
-    (4, 'ملابس داخلية قطنية 3 قطع',           'Cotton Underwear 3-pack',               59.00, TRUE,  'CLOTHING',      NULL),
+    (4, 'حزام جلدي رجالي',                     'Men''s Leather Belt',                   89.00, FALSE, NULL,            NULL),
     -- 5 = Bayt Furniture
     (5, 'كنب ثلاثي رمادي',                    'Grey 3-Seater Sofa',                  2450.00, FALSE, NULL, 'ضمان سنة / 1-year warranty'),
     (5, 'طاولة قهوة خشبية',                   'Wooden Coffee Table',                  399.00, FALSE, NULL, NULL),

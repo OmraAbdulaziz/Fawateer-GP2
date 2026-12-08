@@ -62,8 +62,8 @@ class HubServiceTest {
         when(posInvoiceRepository.findItems(1L)).thenReturn(List.of(
                 new PosInvoiceItem(1L, "بنادول أدفانس 24 قرص", "Panadol Advance 24 Tablets", 2,
                         new BigDecimal("9.50"), new BigDecimal("15.00"), new BigDecimal("19.00"), false, null, null),
-                new PosInvoiceItem(2L, "فوط صحية 20 قطعة", "Sanitary Pads 20 pcs", 1,
-                        new BigDecimal("18.00"), new BigDecimal("15.00"), new BigDecimal("18.00"), true, "PERSONAL_CARE", null)));
+                new PosInvoiceItem(2L, "ميتفورمين 500 ملغ 30 قرص", "Metformin 500mg 30 Tablets", 1,
+                        new BigDecimal("14.00"), new BigDecimal("15.00"), new BigDecimal("14.00"), true, "HEALTHCARE", null)));
     }
 
     @Test
@@ -94,13 +94,13 @@ class HubServiceTest {
                 .doesNotContain("0501234567")
                 .doesNotContain("4847 **** **** 1029");           // no personal data at all
         assertThat(json).contains("بنادول أدفانس");               // a normal item stays readable (for the AI)
-        assertThat(json).doesNotContain("فوط صحية");              // a sensitive name is not readable
+        assertThat(json).doesNotContain("ميتفورمين");              // a sensitive name is not readable
 
         // ...but the customer's key opens it.
         JsonNode sensitiveItem = objectMapper.readTree(json).path("items").get(1);
-        assertThat(sensitiveItem.path("generalCategory").asText()).isEqualTo("PERSONAL_CARE");
+        assertThat(sensitiveItem.path("generalCategory").asText()).isEqualTo("HEALTHCARE");
         assertThat(encryptionService.decrypt(sensitiveItem.path("encryptedNameAr").asText(), OMAR_KEY))
-                .isEqualTo("فوط صحية 20 قطعة");
+                .isEqualTo("ميتفورمين 500 ملغ 30 قرص");
 
         HubInvoice logRecord = savedLogRecord();
         assertThat(logRecord.getStatus()).isEqualTo(HubInvoice.Status.FORWARDED);
