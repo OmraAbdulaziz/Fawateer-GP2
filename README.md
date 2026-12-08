@@ -138,4 +138,4 @@ The backend also has an AI accuracy test that calls the real Gemini model with 2
 
 GitHub: https://github.com/OmraAbdulaziz/Fawateer-GP2
 
-Final code commit: `3664117b0ed8bd369e2897df1712af4b5193e261`
+Final code commit: `5f47518a4ad1b4c72af75f2667e9dc051724ba82`
