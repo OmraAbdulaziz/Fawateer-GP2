@@ -10,7 +10,7 @@ Graduation Project 2, Information Systems Department, College of Computer and In
 | Group | M07 |
 | Section | 076 |
 | Semester | 1st semester 1448 AH (2026/2027) |
-| Students | Omar Abdulaziz Saleh Alsalamah (445008567), Mohammed Naif Mohammed Aljaffan (445013121) |
+| Students | Omar Alsalamah , Mohammed Aljaffan |
 | Supervisor | Dr. Mutlaq Aldajani |
 
 ## How It Works
